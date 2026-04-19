@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú principal</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* CONTENEDOR */
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* TÍTULO */
+h1 {
+  color: #187498;
+}
+
+/* LINKS COMO BOTONES */
+a {
+  display: block;
+  text-decoration: none;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+/* COLORES DIFERENTES */
+.bienvenida { background: #EB5353; }
+.recuperar { background: #F9D923; color: black; }
+.registro { background: #36AE7C; }
+.inicio { background: #187498; }
+
+/* EFECTO HOVER */
+a:hover {
+  opacity: 0.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Enlaces completo de Mate Play AR</h1>
+
+  <a href="pagina1.html" class="bienvenida">Bienvenido</a>
+  <a href="pagina2.html" class="recuperar">Recuperar contraseña</a>
+  <a href="pagina3.html" class="registro">Registro</a>
+  <a href="pagina4.html" class="inicio">Inicio</a>
+
+</div>
+
+</body>
+</html>

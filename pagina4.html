@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Inicio</title>
+
+<!-- ICONOS -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+
+.buscador {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 10px;
+}
+
+.buscador input {
+  width: 80%;
+  padding: 10px 10px 10px 40px; /* espacio para icono */
+  border-radius: 20px;
+  border: 2px solid #187498;
+}
+
+.icono-buscar {
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: gray;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+/* BOTONES ICONO */
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 28px;
+}
+
+/* BUSCADOR */
+.buscador {
+  position: relative;  
+  display: flex;
+  justify-content: center;
+  margin: 10px;
+}
+
+.buscador input {
+  width: 80%;
+  padding: 10px 40px 10px 10px;
+  border-radius: 20px;
+  border: 2px solid #187498;
+}
+
+.icono-buscar {
+  position: absolute;
+  left: 87%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: gray;
+  cursor: pointer;
+}
+
+/* CONTENIDO */
+.contenido {
+  padding: 20px;
+  height: 60vh;
+}
+
+/* NAV INFERIOR */
+.nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #eee;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  border-top: 1px solid #ccc;
+}
+
+.nav button {
+  background: none;
+  border: none;
+  text-align: center;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.nav .material-icons {
+  display: block;
+  font-size: 26px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <button class="icon-btn" onclick="menu()">
+    <span class="material-icons">menu</span>
+  </button>
+
+  <button class="icon-btn" onclick="noti()">
+    <span class="material-icons">notifications</span>
+  </button>
+</div>
+
+<!-- BUSCADOR -->
+<div class="buscador">
+  <span class="material-icons icono-buscar" >search</span>
+  <input type="text" onkeyup="buscar(this.value)" placeholder="Unidades...">
+</div>
+
+<!-- CONTENIDO -->
+<div class="contenido" id="contenido">
+  Escribe para buscar...
+</div>
+
+<!-- NAV INFERIOR -->
+<div class="nav">
+
+  <button onclick="ir('Inicio')">
+    <span class="material-icons">home</span>
+    Inicio
+  </button>
+
+  <button onclick="ir('Perfil')">
+    <span class="material-icons">person</span>
+    Perfil
+  </button>
+
+  <button onclick="ir('Aprender')">
+    <span class="material-icons">calculate</span>
+    Aprender
+  </button>
+
+  <button onclick="ir('Torneo')">
+    <span class="material-icons">emoji_events</span>
+    Torneo
+  </button>
+
+  <button onclick="ir('Avance')">
+    <span class="material-icons">bar_chart</span>
+    Avance
+  </button>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <p id="mensaje"></p>
+    <button onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+function buscar(texto) {
+  document.getElementById("contenido").innerHTML =
+    "Buscando: " + texto;
+}
+
+function menu() {
+  alert("Menú abierto");
+}
+
+function noti() {
+  alert("Entraste al notificaciones");
+}
+
+
+  function ir(seccion) {
+
+  let mensaje = "";
+
+  if (seccion === "Inicio") {
+    alert("Entraste a Inicio 🏠");
+  } 
+  else if (seccion === "Perfil") {
+    alert("Entraste a Perfil 👤");
+  } 
+  else if (seccion === "Aprender") {
+    alert("Entraste a Aprender ➗");
+  } 
+  else if (seccion === "Torneo") {
+    alert("Entraste a Torneo 🏆");
+  } 
+  else if (seccion === "Avance") {
+    alert("Entraste a Avance 📊");
+  }
+}
+
+
+function mostrarModal(msg) {
+  document.getElementById("mensaje").innerText = msg;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function cerrarModal() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
